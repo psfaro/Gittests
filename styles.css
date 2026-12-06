@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #243b33;
+  background: #f6f7f2;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #699889; outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+.app { max-width: 860px; margin: 0 auto; padding: 36px 28px 32px; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 750; font-size: 23px; letter-spacing: -.8px; }
+.brand-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #326756; color: white; }
+.brand-icon svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.tagline { font-size: 13px; color: #53675e; }
+.intro { margin: 64px 0 30px; }
+.eyebrow { color: #326756; font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+h1 { font-size: clamp(30px, 5vw, 42px); letter-spacing: -1.5px; line-height: 1.15; margin: 15px 0; font-weight: 650; }
+.intro > p:last-child { color: #53675e; font-size: 16px; line-height: 1.6; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+.stat { padding: 20px 24px; border: 1px solid #dce4da; border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.stat:first-child { background: #e8efe7; border-color: #e8efe7; }
+.stat > span:first-child { font-size: 30px; font-weight: 650; letter-spacing: -1px; }
+.stat > span:last-child { font-size: 13px; color: #53675e; }
+.task-panel { background: #fff; border: 1px solid #dce4da; border-radius: 18px; box-shadow: 0 8px 32px #243b3305; overflow: hidden; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 26px 28px 20px; }
+h2 { margin: 0; font-size: 19px; letter-spacing: -.4px; font-weight: 650; }
+.local-badge { color: #326756; background: #edf3eb; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+form { display: flex; gap: 10px; padding: 0 28px 24px; }
+input { min-width: 0; flex: 1; border: 1px solid #d6dfd6; background: #fafbf8; border-radius: 9px; padding: 14px; color: inherit; font-size: 14px; }
+input::placeholder { color: #66776e; }
+.add-button { display: flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 9px; padding: 0 18px; color: white; background: #326756; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.add-button span { font-size: 23px; font-weight: 400; }
+.add-button:hover { background: #254f41; }
+.toolbar { border-top: 1px solid #eef1eb; border-bottom: 1px solid #eef1eb; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 28px; }
+.filters { display: flex; gap: 4px; }
+.filters button { border: 0; background: transparent; color: #53675e; padding: 8px 12px; border-radius: 7px; font-size: 13px; }
+.filters button[aria-pressed="true"] { background: #edf3eb; color: #285544; font-weight: 650; }
+.filters button:hover { background: #f3f6f0; }
+.clear-button { border: 0; background: none; padding: 8px 0; color: #53675e; font-size: 12px; }
+.clear-button:hover:not(:disabled) { color: #243b33; text-decoration: underline; }
+#task-list { list-style: none; padding: 0; margin: 0; }
+.task { display: flex; align-items: center; gap: 12px; padding: 17px 28px; border-bottom: 1px solid #eef1eb; }
+.task:last-child { border-bottom: 0; }
+.task:hover { background: #fcfdfb; }
+.task label { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; cursor: pointer; }
+.task input { flex: none; appearance: auto; accent-color: #326756; width: 19px; height: 19px; margin: 0; padding: 0; cursor: pointer; }
+.task-title { font-size: 15px; overflow-wrap: anywhere; line-height: 1.5; }
+.task.is-completed .task-title { color: #66776e; text-decoration: line-through; }
+.delete-button { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; background: transparent; color: #66776e; border: 0; border-radius: 7px; }
+.delete-button svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.delete-button:hover { color: #a33535; background: #fdf0ed; }
+.empty-state { text-align: center; padding: 42px 24px 48px; }
+.empty-icon { display: inline-grid; place-items: center; width: 66px; height: 66px; background: #f1f5ed; border-radius: 20px; color: #62806d; }
+.empty-icon svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.empty-state h3 { font-size: 17px; font-weight: 600; margin: 18px 0 8px; }
+.empty-state p { color: #53675e; font-size: 13px; margin: 0; line-height: 1.6; }
+.panel-footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #eef1eb; padding: 17px 28px; color: #53675e; font-size: 12px; background: #fcfdfb; }
+.page-footer { text-align: center; font-size: 12px; line-height: 1.6; color: #53675e; margin-top: 28px; }
+.warning { margin: 0 28px 20px; padding: 12px; font-size: 13px; line-height: 1.5; background: #fff4e0; color: #715013; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 560px) {
+  .app { padding: 24px 16px; }
+  .tagline { display: none; }
+  .intro { margin-top: 44px; }
+  .summary { gap: 8px; margin-bottom: 20px; }
+  .stat { padding: 16px 12px; }
+  .stat > span:first-child { font-size: 26px; }
+  .stat > span:last-child { font-size: 12px; }
+  .panel-heading { padding: 22px 16px 18px; }
+  form { padding: 0 16px 20px; flex-direction: column; }
+  .add-button { min-height: 44px; }
+  .toolbar { align-items: flex-start; flex-direction: column; padding: 12px 16px; gap: 4px; }
+  .task { padding: 14px 16px; }
+  .panel-footer { padding: 16px; font-size: 11px; }
+  .warning { margin-left: 16px; margin-right: 16px; }
+}

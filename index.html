@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#326756">
+    <title>Daylist - Your daily task tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <a class="brand" href="index.html" aria-label="Daylist home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg>
+          </span>
+          Daylist
+        </a>
+        <span class="tagline">Less noise. More focus.</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A LITTLE EVERY DAY</p>
+        <h1 id="page-title">Make room for what matters.</h1>
+        <p>Your tasks, one clear list. Take it one thing at a time.</p>
+      </section>
+
+      <section class="summary" aria-label="Task summary">
+        <div class="stat"><span id="total-count">0</span><span>Total tasks</span></div>
+        <div class="stat"><span id="active-count">0</span><span>Still to do</span></div>
+        <div class="stat"><span id="completed-count">0</span><span>Completed</span></div>
+      </section>
+
+      <section class="task-panel" aria-labelledby="list-title">
+        <div class="panel-heading">
+          <h2 id="list-title">Your task list</h2>
+          <span class="local-badge">Just for you</span>
+        </div>
+        <form id="task-form">
+          <label class="sr-only" for="task-input">New task</label>
+          <input id="task-input" name="task" placeholder="What would you like to get done?"
+                 maxlength="200" autocomplete="off" required>
+          <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+        </form>
+        <p id="storage-warning" class="warning" role="alert" hidden></p>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="active" aria-pressed="false">To do</button>
+            <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <button id="clear-completed" class="clear-button" type="button" disabled>Clear completed</button>
+        </div>
+
+        <ul id="task-list" aria-label="Tasks"></ul>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="12" y="10" width="24" height="30" rx="4"/>
+              <path d="M19 10V7h10v3M19 22l3 3 7-7M19 32h10"/>
+            </svg>
+          </span>
+          <h3 id="empty-title">A fresh start.</h3>
+          <p id="empty-description">Add your first task and give your day a little direction.</p>
+        </div>
+
+        <div class="panel-footer">
+          <span id="remaining-count">0 tasks left</span>
+          <span>Progress, not perfection.</span>
+        </div>
+      </section>
+
+      <footer class="page-footer">No accounts. No distractions. Saved in this browser.</footer>
+      <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+      <noscript><p class="warning">Please enable JavaScript to use Daylist.</p></noscript>
+    </main>
+  </body>
+</html>
