@@ -11,50 +11,59 @@
   <body>
     <main class="app">
       <header class="header">
-        <a class="brand" href="index.html" aria-label="Daylist home">
+        <a class="brand" href="index.html" aria-label="Daylist home" data-i18n-aria-label="home">
           <span class="brand-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg>
           </span>
           Daylist
         </a>
-        <span class="tagline">Less noise. More focus.</span>
+        <div class="header-actions">
+          <span class="tagline" data-i18n="tagline">Less noise. More focus.</span>
+          <label class="sr-only" for="language-select" data-i18n="languageLabel">Language</label>
+          <select id="language-select" class="language-select" disabled>
+            <option value="en" lang="en">English</option>
+            <option value="es" lang="es">Espa&ntilde;ol</option>
+            <option value="pt" lang="pt">Portugu&ecirc;s</option>
+          </select>
+        </div>
       </header>
+      <p id="language-warning" class="warning language-warning" role="alert" hidden></p>
 
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">A LITTLE EVERY DAY</p>
-        <h1 id="page-title">Make room for what matters.</h1>
-        <p>Your tasks, one clear list. Take it one thing at a time.</p>
+        <p class="eyebrow" data-i18n="eyebrow">A LITTLE EVERY DAY</p>
+        <h1 id="page-title" data-i18n="heading">Make room for what matters.</h1>
+        <p data-i18n="intro">Your tasks, one clear list. Take it one thing at a time.</p>
       </section>
 
-      <section class="summary" aria-label="Task summary">
-        <div class="stat"><span id="total-count">0</span><span>Total tasks</span></div>
-        <div class="stat"><span id="active-count">0</span><span>Still to do</span></div>
-        <div class="stat"><span id="completed-count">0</span><span>Completed</span></div>
+      <section class="summary" aria-label="Task summary" data-i18n-aria-label="summary">
+        <div class="stat"><span id="total-count">0</span><span data-i18n="totalTasks">Total tasks</span></div>
+        <div class="stat"><span id="active-count">0</span><span data-i18n="activeTasks">Still to do</span></div>
+        <div class="stat"><span id="completed-count">0</span><span data-i18n="completedTasks">Completed</span></div>
       </section>
 
       <section class="task-panel" aria-labelledby="list-title">
         <div class="panel-heading">
-          <h2 id="list-title">Your task list</h2>
-          <span class="local-badge">Just for you</span>
+          <h2 id="list-title" data-i18n="listTitle">Your task list</h2>
+          <span class="local-badge" data-i18n="localBadge">Just for you</span>
         </div>
         <form id="task-form">
-          <label class="sr-only" for="task-input">New task</label>
+          <label class="sr-only" for="task-input" data-i18n="newTask">New task</label>
           <input id="task-input" name="task" placeholder="What would you like to get done?"
-                 maxlength="200" autocomplete="off" required>
-          <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+                 data-i18n-placeholder="placeholder" maxlength="200" autocomplete="off" required>
+          <button class="add-button" type="submit"><span aria-hidden="true">+</span><span data-i18n="addTask">Add task</span></button>
         </form>
         <p id="storage-warning" class="warning" role="alert" hidden></p>
 
         <div class="toolbar">
-          <div class="filters" role="group" aria-label="Filter tasks">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="active" aria-pressed="false">To do</button>
-            <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          <div class="filters" role="group" aria-label="Filter tasks" data-i18n-aria-label="filterTasks">
+            <button type="button" data-filter="all" data-i18n="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="active" data-i18n="toDo" aria-pressed="false">To do</button>
+            <button type="button" data-filter="completed" data-i18n="completed" aria-pressed="false">Completed</button>
           </div>
-          <button id="clear-completed" class="clear-button" type="button" disabled>Clear completed</button>
+          <button id="clear-completed" class="clear-button" data-i18n="clearCompleted" type="button" disabled>Clear completed</button>
         </div>
 
-        <ul id="task-list" aria-label="Tasks"></ul>
+        <ul id="task-list" aria-label="Tasks" data-i18n-aria-label="tasks"></ul>
         <div id="empty-state" class="empty-state">
           <span class="empty-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48">
@@ -68,11 +77,11 @@
 
         <div class="panel-footer">
           <span id="remaining-count">0 tasks left</span>
-          <span>Progress, not perfection.</span>
+          <span data-i18n="encouragement">Progress, not perfection.</span>
         </div>
       </section>
 
-      <footer class="page-footer">No accounts. No distractions. Saved in this browser.</footer>
+      <footer class="page-footer" data-i18n="footer">No accounts. No distractions. Saved in this browser.</footer>
       <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
       <noscript><p class="warning">Please enable JavaScript to use Daylist.</p></noscript>
     </main>
